@@ -346,7 +346,7 @@ class TestMainFlowAndWorkflow(unittest.TestCase):
         gemini.assert_not_called()
         email.assert_not_called()
 
-    def test_workflow_keeps_10am_ist_schedule_and_safe_cache_guard(self):
+    def test_workflow_keeps_1007am_ist_schedule_and_safe_cache_guard(self):
         workflow_path = os.path.join(
             os.path.dirname(os.path.dirname(__file__)),
             ".github",
@@ -355,7 +355,7 @@ class TestMainFlowAndWorkflow(unittest.TestCase):
         )
         with open(workflow_path, encoding="utf-8") as workflow_file:
             workflow = workflow_file.read()
-        self.assertIn("cron: '30 4 * * *'", workflow)
+        self.assertIn("cron: '37 4 * * *'", workflow)
         self.assertIn("hashFiles('.linkedin_alert_state.json') != ''", workflow)
         self.assertIn("python -m py_compile main.py", workflow)
 
